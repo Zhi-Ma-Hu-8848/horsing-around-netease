@@ -1,0 +1,648 @@
+{
+ "namespace": "ha_hud",
+ "main": {
+  "type": "screen",
+  "render_game_behind": true,
+  "force_render_below": true,
+  "render_only_when_topmost": false,
+  "absorbs_input": false,
+  "always_accepts_input": true,
+  "is_showing_menu": false,
+  "should_steal_mouse": false,
+  "controls": [
+   {
+    "root": {
+     "type": "panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "controls": [
+      {
+       "bar": {
+        "type": "panel",
+        "size": [
+         182,
+         5
+        ],
+        "offset": [
+         0,
+         -26
+        ],
+        "anchor_from": "bottom_middle",
+        "anchor_to": "bottom_middle",
+        "layer": 20,
+        "controls": [
+         {
+          "back": {
+           "type": "image",
+           "texture": "textures/ui/horse_jump_empty",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "layer": 1,
+           "keep_ratio": false
+          }
+         },
+         {
+          "fill": {
+           "type": "image",
+           "texture": "textures/ui/horse_jump_full",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "layer": 2,
+           "keep_ratio": false,
+           "clip_direction": "left",
+           "clip_pixelperfect": false,
+           "clip_ratio": 0.0
+          }
+         }
+        ]
+       }
+      },
+      {
+       "aim": {
+        "type": "image",
+        "texture": "textures/ui/cross_hair",
+        "size": [
+         16,
+         16
+        ],
+        "layer": 2,
+        "keep_ratio": false
+       }
+      },
+      {
+       "pad": {
+        "type": "panel",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "layer": 10,
+        "controls": [
+         {
+          "faster": {
+           "type": "button",
+           "layer": 3,
+           "sound_name": "random.click",
+           "sound_volume": 1.0,
+           "sound_pitch": 1.0,
+           "default_control": "default",
+           "hover_control": "hover",
+           "pressed_control": "pressed",
+           "button_mappings": [],
+           "is_handle_button_move_event": true,
+           "focus_enabled": false,
+           "controls": [
+            {
+             "default": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "hover": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "pressed": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "text": {
+              "type": "label",
+              "text": "提速",
+              "layer": 5,
+              "color": [
+               0.957,
+               0.91,
+               0.847
+              ],
+              "shadow": true,
+              "size": [
+               "default",
+               "default"
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+             }
+            },
+            {
+             "key": {
+              "type": "label",
+              "text": "",
+              "layer": 6,
+              "color": [
+               0.98,
+               0.8,
+               0.45
+              ],
+              "shadow": true,
+              "size": [
+               30,
+               6
+              ],
+              "anchor_from": "bottom_right",
+              "anchor_to": "bottom_right",
+              "offset": [
+               -4,
+               -4
+              ],
+              "text_alignment": "right",
+              "font_scale_factor": 0.6
+             }
+            }
+           ],
+           "size": [
+            36,
+            36
+           ],
+           "offset": [
+            0,
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "alpha": 0.85
+          }
+         },
+         {
+          "slower": {
+           "type": "button",
+           "layer": 3,
+           "sound_name": "random.click",
+           "sound_volume": 1.0,
+           "sound_pitch": 1.0,
+           "default_control": "default",
+           "hover_control": "hover",
+           "pressed_control": "pressed",
+           "button_mappings": [],
+           "is_handle_button_move_event": true,
+           "focus_enabled": false,
+           "controls": [
+            {
+             "default": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "hover": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "pressed": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "text": {
+              "type": "label",
+              "text": "收慢",
+              "layer": 5,
+              "color": [
+               0.957,
+               0.91,
+               0.847
+              ],
+              "shadow": true,
+              "size": [
+               "default",
+               "default"
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+             }
+            },
+            {
+             "key": {
+              "type": "label",
+              "text": "",
+              "layer": 6,
+              "color": [
+               0.98,
+               0.8,
+               0.45
+              ],
+              "shadow": true,
+              "size": [
+               30,
+               6
+              ],
+              "anchor_from": "bottom_right",
+              "anchor_to": "bottom_right",
+              "offset": [
+               -4,
+               -4
+              ],
+              "text_alignment": "right",
+              "font_scale_factor": 0.6
+             }
+            }
+           ],
+           "size": [
+            36,
+            36
+           ],
+           "offset": [
+            0,
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "alpha": 0.85
+          }
+         },
+         {
+          "look": {
+           "type": "button",
+           "layer": 3,
+           "sound_name": "random.click",
+           "sound_volume": 1.0,
+           "sound_pitch": 1.0,
+           "default_control": "default",
+           "hover_control": "hover",
+           "pressed_control": "pressed",
+           "button_mappings": [],
+           "is_handle_button_move_event": true,
+           "focus_enabled": false,
+           "controls": [
+            {
+             "default": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "hover": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "pressed": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "text": {
+              "type": "label",
+              "text": "环视",
+              "layer": 5,
+              "color": [
+               0.957,
+               0.91,
+               0.847
+              ],
+              "shadow": true,
+              "size": [
+               "default",
+               "default"
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+             }
+            },
+            {
+             "key": {
+              "type": "label",
+              "text": "",
+              "layer": 6,
+              "color": [
+               0.98,
+               0.8,
+               0.45
+              ],
+              "shadow": true,
+              "size": [
+               30,
+               6
+              ],
+              "anchor_from": "bottom_right",
+              "anchor_to": "bottom_right",
+              "offset": [
+               -4,
+               -4
+              ],
+              "text_alignment": "right",
+              "font_scale_factor": 0.6
+             }
+            },
+            {
+             "on": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 2,
+              "keep_ratio": false,
+              "visible": false
+             }
+            }
+           ],
+           "size": [
+            36,
+            36
+           ],
+           "offset": [
+            0,
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "alpha": 0.85
+          }
+         },
+         {
+          "swap": {
+           "type": "button",
+           "layer": 3,
+           "sound_name": "random.click",
+           "sound_volume": 1.0,
+           "sound_pitch": 1.0,
+           "default_control": "default",
+           "hover_control": "hover",
+           "pressed_control": "pressed",
+           "button_mappings": [],
+           "is_handle_button_move_event": true,
+           "focus_enabled": false,
+           "controls": [
+            {
+             "default": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "hover": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "pressed": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "text": {
+              "type": "label",
+              "text": "换肩",
+              "layer": 5,
+              "color": [
+               0.957,
+               0.91,
+               0.847
+              ],
+              "shadow": true,
+              "size": [
+               "default",
+               "default"
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+             }
+            },
+            {
+             "key": {
+              "type": "label",
+              "text": "",
+              "layer": 6,
+              "color": [
+               0.98,
+               0.8,
+               0.45
+              ],
+              "shadow": true,
+              "size": [
+               30,
+               6
+              ],
+              "anchor_from": "bottom_right",
+              "anchor_to": "bottom_right",
+              "offset": [
+               -4,
+               -4
+              ],
+              "text_alignment": "right",
+              "font_scale_factor": 0.6
+             }
+            }
+           ],
+           "size": [
+            36,
+            36
+           ],
+           "offset": [
+            0,
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "alpha": 0.85
+          }
+         },
+         {
+          "gear": {
+           "type": "button",
+           "layer": 3,
+           "sound_name": "random.click",
+           "sound_volume": 1.0,
+           "sound_pitch": 1.0,
+           "default_control": "default",
+           "hover_control": "hover",
+           "pressed_control": "pressed",
+           "button_mappings": [],
+           "is_handle_button_move_event": true,
+           "focus_enabled": false,
+           "controls": [
+            {
+             "default": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "hover": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_00",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "pressed": {
+              "type": "image",
+              "texture": "textures/ha/patch_36_11",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "layer": 1,
+              "keep_ratio": false
+             }
+            },
+            {
+             "text": {
+              "type": "label",
+              "text": "设置",
+              "layer": 5,
+              "color": [
+               0.957,
+               0.91,
+               0.847
+              ],
+              "shadow": true,
+              "size": [
+               "default",
+               "default"
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+             }
+            },
+            {
+             "key": {
+              "type": "label",
+              "text": "",
+              "layer": 6,
+              "color": [
+               0.98,
+               0.8,
+               0.45
+              ],
+              "shadow": true,
+              "size": [
+               30,
+               6
+              ],
+              "anchor_from": "bottom_right",
+              "anchor_to": "bottom_right",
+              "offset": [
+               -4,
+               -4
+              ],
+              "text_alignment": "right",
+              "font_scale_factor": 0.6
+             }
+            }
+           ],
+           "size": [
+            36,
+            36
+           ],
+           "offset": [
+            0,
+            0
+           ],
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "alpha": 0.85
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

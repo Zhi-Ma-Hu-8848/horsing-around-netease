@@ -1,0 +1,6 @@
+{
+ "ui_defs": [
+  "ui/ha_hud.json",
+  "ui/ha_panel.json"
+ ]
+}

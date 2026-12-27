@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+# 画面表现的数值（倾斜、步态、四蹄、骑手、镜头、树叶），移植自 Horsing Around 的 RideTuning，取值与原作一致。
+# 只有标了“基岩版”的几项按基岩版模型的尺寸重新量过。末尾是姿态计算用的三轴旋转。
+from math import asin, atan2, cos, exp, pi, sin
+
+# ---- 倾斜与高低 ----
+LEAN_GAIN, LEAN_MAX, LEAN_FREQUENCY = 16.0, 15.0, 1.4
+FORE_HOOVES, HIND_HOOVES, LEG_LENGTH = .5625, .5625, .6875         # 基岩版：腿在 ±9 像素，长 11 像素
+STEP_FREQUENCY, STEP_FREQUENCY_PER_SPEED, STEP_FREQUENCY_MAX = .45, .5, .6
+STEP_FOOTPRINT, STEP_LEAD_MAX, STEP_RAMP_PER_SPEED, STEP_REACH, STEP_SNAP = .5, 4.5, 5.0, 1.25, 3.0
+CHEST_AHEAD, BELLY_HEIGHT, RUN_OFF_SPEED = .85, .62, .3
+LEG_GIVE, LEG_PUSH, LEG_SIT, LEG_LIFT_RATE = .3, .15, .3, .15
+FORE_DOWN_TILT, FORE_DOWN_BELOW = 5.0, .1
+LAND_KEEP, LAND_SPEED_MAX, LAND_FREQUENCY = .6, .28, .33
+SLOPE_SHARE, SLOPE_PITCH_MAX, PITCH_RATE_MAX = .95, 40.0, 9.0
+PITCH_KINK_FREE, PITCH_SWAY_FREQUENCY, PITCH_SWAY_DECAY = 3.0, .7, exp(-.7)
+PITCH_SMOOTHING, AIR_PITCH_SCALE, AIR_PITCH_MAX, WATER_PITCH_EASE = .3, .4, 12.0, .12
+JUMP_PITCH_SCALE, JUMP_PITCH_UP, JUMP_PITCH_DOWN, JUMP_PITCH_FREQUENCY = .45, 25.0, 15.0, 1.0
+JUMP_PITCH_PACE_MIN, JUMP_PITCH_LAND, AIR_PITCH_RELEASE = .2, .8, 2.5
+WATER_HEIGHT_FREQUENCY, AIR_OFFSET_DECAY, AIR_OFFSET_FREQUENCY, AIR_OFFSET_MAX_STEP = 1.0, .5, .5, .05
+
+# ---- 四条腿 ----
+LEG_DRAW_MAX, LEG_RISE_MAX, LEG_FACE_SEARCH = .35, .55, 5
+HOOF_TIME, HOOF_SET_TIME, HOOF_SINK, HOOF_FREE, HOOF_VELOCITY_TIME = .045, .025, .04, .1, .05
+HOOF_LOOK, HOOF_LOOK_PLANTED, HOOF_LOOK_MAX = .18, .35, 1.0
+FIT_TIME, FIT_GRAVITY, FIT_UP_MAX, FIT_DOWN_MAX, HANG_REACH, PACK_LIFT = .12, 32.0, .6, .6, .6, .06
+RAMP_SLOPE, RAMP_HIGHEST, RAMP_REACH = 1.5, 1.5, 1.0
+SLIDE_SPEED, SLIDE_RAMP_SLOPE, EDGE_BLEND = .05, 6.0, .06
+STRIDE_STEEP, STRIDE_STEEP_TILT, LEG_HALF_DEPTH = .5, .52, 2.0
+
+# ---- 腾空时的腿 ----
+AIR_STRIDE_STOP, AIR_LEGS_IN, AIR_LEGS_OUT, AIR_GROUNDED = .3, .2, .25, .5
+AIR_LEG_RISE, AIR_LEG_PHASE_EASE, AIR_SHAPE_IN_TIME, AIR_SHAPE_OUT_TIME = .45, .35, .1, .04
+FORE_AIR_TUCK, FORE_AIR_LIFT, FORE_AIR_REACH, FORE_AIR_STAGGER, FORE_AIR_FORWARD = .75, 2.5, .4, .3, 1.0
+HIND_AIR_PUSH, HIND_AIR_TUCK, HIND_AIR_STAGGER, HIND_AIR_FORWARD = .3, .25, .25, 1.5
+AIR_LEG_HALF_DEPTH = 2.0
+
+# ---- 颈、尾 ----
+NECK_COUNTER_UP, NECK_COUNTER_DOWN = .85, .6
+TAIL_DRAG, TAIL_WEIGHT, TAIL_STREAM, TAIL_SPRING, TAIL_DAMPING, TAIL_MAX_UP, TAIL_MAX_DOWN = 1.2, .3, .7, .25, .3, .9, .6
+
+# ---- 鞍随步态起伏 ----
+SADDLE_LIFT_WALK, SADDLE_LIFT_TROT, SADDLE_LIFT_CANTER, SADDLE_LIFT_GALLOP = .03, .06, .07, .05
+SADDLE_PITCH_WALK, SADDLE_PITCH_TROT, SADDLE_PITCH_CANTER, SADDLE_PITCH_GALLOP = .8, 1.0, 3.0, 2.5
+TROT_ANIMATION_SPEED, RUN_ANIMATION_SPEED, GALLOP_ANIMATION_SPEED = .4, .8, .95
+STRIDE = .6662              # 步态相位：每单位步程转多少弧度
+
+# ---- 骑手 ----
+SEAT_UP, SEAT_FORWARD = .6, -.12                    # 基岩版：骑手模型原点相对马脚底
+RIDER_BANK_FOLLOW, RIDER_UPHILL_LEAN, RIDER_JUMP_FOLD, RIDER_JUMP_FOLLOW = .3, .25, 12.0, .6
+RIDER_SADDLE_PITCH_FOLLOW, RIDER_SEAT_HEIGHT = .5, .6
+NECK_BASE_FORWARD, NECK_BASE_UP, HEAD_FORWARD, HEAD_UP = .46, .97, .2, .6         # 基岩版：颈根位置
+RIDER_HEAD_ABOVE_SEAT, RIDER_CHEST_ABOVE_SEAT, HEAD_ROOM, CHEST_ROOM = 1.15, .6, .6, .5
+NECK_REACH_MAX, SIT_BACK_MAX, ROOM_STEPS, ROOM_IN_SECONDS, ROOM_OUT_SECONDS = 35.0, 30.0, 7, .03, .2
+FORWARD_LEAN_STILL, FORWARD_LEAN_MOVING, FORWARD_LEAN_GALLOP, SEAT_FREQUENCY = 4.0, 6.0, 18.0, .45
+TORSO_TWIST, TORSO_TWIST_MAX = .4, 40.0
+LOOK_LIMIT, LOOK_EASE = 90.0, 180.0           # 头最多偏离马头多少度（原作 110，只管模型）；本来就超出时每秒带回多少度
+STIRRUP_LEG_FORWARD, STIRRUP_LEG_SPLAY, STIRRUP_TOE_OUT = .75, .45, .12
+REINS_ARM_FORWARD, REINS_ARM_INWARD = .55, .28
+READY_ARM_FORWARD, READY_ARM_OUT, READY_ARM_YAW = .4, .4, .55
+BOW_SIDE_ON, BOW_TWIST_MAX, BOW_ARM_IN, BOW_NOCK = .6, 1.3, .1, 2.0
+BOW_ANCHOR = (2.5, -1.5, -4.5)
+BOW_FULL_DRAW_TICKS, BOW_RAISE_TICKS, BOW_FLICK, BOW_FLICK_SHARE, BOW_HOLD_SHARE, BOW_RELEASE_TICKS = 20.0, 4.0, 3.0, .2, .3, 10.0
+HAND_BOB, PELVIS_SLIDE, PELVIS_GALLOP_SHARE = 2.0, .6, .5
+INERTIA_GAIN, INERTIA_STIFFNESS, INERTIA_DAMPING, INERTIA_MAX = 250.0, .12, .5, 12.0
+
+# ---- 拂过树叶 ----
+LEAF_LOOK_NEAR, LEAF_LOOK_FAR, LEAF_CHEST_BELOW_EYE, LEAF_BRUSH_MIN_PACE = .3, .9, .6, .15
+LEAF_PUSH_MAX, LEAF_PUSH_KICK, LEAF_PUSH_LIMIT, LEAF_PUSH_STIFFNESS, LEAF_PUSH_DAMPING = 7.0, 3.0, 14.0, .25, .4
+LEAF_SHIELD_CHEST, LEAF_SHIELD_UP, LEAF_SHIELD_DOWN = .5, .35, .06
+SHIELD_ARM_RAISE, SHIELD_ARM_INWARD, SHIELD_HEAD_TUCK, SHIELD_HEAD_TURN = 2.65, .55, .3, .25
+
+# ---- 镜头 ----
+CAMERA_DISTANCE_STILL, CAMERA_DISTANCE_GALLOP, CAMERA_DISTANCE_SMOOTHING = 4.0, 5.5, .08
+CAMERA_HEIGHT, CAMERA_HEIGHT_SMOOTHING, CAMERA_HEIGHT_SNAP = .2, .6, 4.0
+SHOULDER_SIDE, SHOULDER_RAISE, SHOULDER_AIM_DISTANCE, SHOULDER_EASE_RATE = .6, .15, 2.55, 6.0
+FOV_GALLOP_BOOST, PITCH_RECENTER_DELAY, PITCH_DEFAULT, PITCH_RECENTER_RATE = .05, 40, 10.0, .04
+FREELOOK_RETURN_RATE, FREELOOK_RETURN_DONE = 14.0, .5
+FP_BOUNCE_SCALE, FP_NOD_SCALE, FP_SMOOTHING_SECONDS, FP_HAND_BOB, THIRD_PERSON_BOUNCE_SCALE = .35, .15, .08, .6, .12
+
+DEG = 180 / pi
+
+
+# ---- 三轴旋转 ----
+# 坐标沿用 Java 模型的写法：x 向左，y 向下，z 向后；先绕 x 再绕 y 再绕 z，与两边引擎的骨骼一致。
+def turn(x, y, z):
+    sx, cx, sy, cy, sz, cz = sin(x), cos(x), sin(y), cos(y), sin(z), cos(z)
+    return (cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx,
+            sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx,
+            -sy, cy * sx, cy * cx)
+
+
+def times(a, b):
+    a0, a1, a2, a3, a4, a5, a6, a7, a8 = a
+    b0, b1, b2, b3, b4, b5, b6, b7, b8 = b
+    return (a0 * b0 + a1 * b3 + a2 * b6, a0 * b1 + a1 * b4 + a2 * b7, a0 * b2 + a1 * b5 + a2 * b8,
+            a3 * b0 + a4 * b3 + a5 * b6, a3 * b1 + a4 * b4 + a5 * b7, a3 * b2 + a4 * b5 + a5 * b8,
+            a6 * b0 + a7 * b3 + a8 * b6, a6 * b1 + a7 * b4 + a8 * b7, a6 * b2 + a7 * b5 + a8 * b8)
+
+
+def flip(m):
+    return m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]
+
+
+def apply(m, x, y, z):
+    return m[0] * x + m[1] * y + m[2] * z, m[3] * x + m[4] * y + m[5] * z, m[6] * x + m[7] * y + m[8] * z
+
+
+def angles(m):
+    """拆回三个角（弧度）。"""
+    s = -m[6]
+    return atan2(m[7], m[8]), asin(1.0 if s > 1 else -1.0 if s < -1 else s), atan2(m[3], m[0])
+
+
+def spring(rate, gap, frequency):
+    """临界阻尼弹簧走一 tick 之后的速度。"""
+    return (rate + frequency * frequency * gap) / (1.0 + 2.0 * frequency + frequency * frequency)
+
+
+def neck_counter(pitch):
+    return pitch * (NECK_COUNTER_UP if pitch > 0 else NECK_COUNTER_DOWN)

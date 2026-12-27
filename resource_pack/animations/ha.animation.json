@@ -1,0 +1,343 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ha.flat": {
+   "loop": true,
+   "bones": {
+    "Body": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_bx",
+      "query.mod.ha_w*query.mod.ha_by",
+      "query.mod.ha_w*query.mod.ha_bz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_bp-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    },
+    "TailA": {
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_t+30-this)",
+      0.0,
+      0.0
+     ]
+    },
+    "Neck": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_npx",
+      "query.mod.ha_w*query.mod.ha_npy",
+      "query.mod.ha_w*query.mod.ha_npz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_nx-this)",
+      "query.mod.ha_w*(query.mod.ha_ny-this)",
+      "query.mod.ha_w*(query.mod.ha_nz-this)"
+     ]
+    },
+    "Mane": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_npx",
+      "query.mod.ha_w*query.mod.ha_npy",
+      "query.mod.ha_w*query.mod.ha_npz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_nx-this)",
+      "query.mod.ha_w*(query.mod.ha_ny-this)",
+      "query.mod.ha_w*(query.mod.ha_nz-this)"
+     ]
+    },
+    "SaddleMouthLine": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_npx",
+      "query.mod.ha_w*query.mod.ha_npy",
+      "query.mod.ha_w*query.mod.ha_npz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_rx-this)",
+      "query.mod.ha_w*(query.mod.ha_ry-this)",
+      "query.mod.ha_w*(query.mod.ha_rz-this)"
+     ]
+    },
+    "SaddleMouthLineR": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_npx",
+      "query.mod.ha_w*query.mod.ha_npy",
+      "query.mod.ha_w*query.mod.ha_npz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_rx-this)",
+      "query.mod.ha_w*(query.mod.ha_ry-this)",
+      "query.mod.ha_w*(query.mod.ha_rz-this)"
+     ]
+    },
+    "Leg3A": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_flx",
+      "query.mod.ha_w*query.mod.ha_fly",
+      "query.mod.ha_w*query.mod.ha_flz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_flr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    },
+    "Leg4A": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_frx",
+      "query.mod.ha_w*query.mod.ha_fry",
+      "query.mod.ha_w*query.mod.ha_frz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_frr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    },
+    "Leg1A": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_blx",
+      "query.mod.ha_w*query.mod.ha_bly",
+      "query.mod.ha_w*query.mod.ha_blz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_blr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    },
+    "Leg2A": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_brx",
+      "query.mod.ha_w*query.mod.ha_bry",
+      "query.mod.ha_w*query.mod.ha_brz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_brr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    }
+   }
+  },
+  "animation.ha.chest": {
+   "loop": true,
+   "bones": {
+    "Bag1": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_g1x",
+      "query.mod.ha_w*query.mod.ha_g1y",
+      "query.mod.ha_w*query.mod.ha_g1z"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_g1a-this)",
+      "query.mod.ha_w*(query.mod.ha_g1b-this)",
+      "query.mod.ha_w*(query.mod.ha_g1c-this)"
+     ]
+    },
+    "Bag2": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_g2x",
+      "query.mod.ha_w*query.mod.ha_g2y",
+      "query.mod.ha_w*query.mod.ha_g2z"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_g2a-this)",
+      "query.mod.ha_w*(query.mod.ha_g2b-this)",
+      "query.mod.ha_w*(query.mod.ha_g2c-this)"
+     ]
+    }
+   }
+  },
+  "animation.ha.tree": {
+   "loop": true,
+   "bones": {
+    "Body": {
+     "position": [
+      "query.mod.ha_w*query.mod.ha_bx",
+      "query.mod.ha_w*query.mod.ha_by",
+      "query.mod.ha_w*query.mod.ha_bz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_bp-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(query.mod.ha_bb-this)"
+     ]
+    },
+    "Tail": {
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_t+30-this)",
+      0.0,
+      0.0
+     ]
+    },
+    "Neck": {
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_nx-this)",
+      "query.mod.ha_w*(query.mod.ha_ny-this)",
+      "query.mod.ha_w*(query.mod.ha_nz-this)"
+     ]
+    },
+    "LegFL": {
+     "position": [
+      0.0,
+      "query.mod.ha_w*query.mod.ha_fly",
+      "query.mod.ha_w*query.mod.ha_flz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_flr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(0-this)"
+     ]
+    },
+    "LegFR": {
+     "position": [
+      0.0,
+      "query.mod.ha_w*query.mod.ha_fry",
+      "query.mod.ha_w*query.mod.ha_frz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_frr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(0-this)"
+     ]
+    },
+    "LegBL": {
+     "position": [
+      0.0,
+      "query.mod.ha_w*query.mod.ha_bly",
+      "query.mod.ha_w*query.mod.ha_blz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_blr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(0-this)"
+     ]
+    },
+    "LegBR": {
+     "position": [
+      0.0,
+      "query.mod.ha_w*query.mod.ha_bry",
+      "query.mod.ha_w*query.mod.ha_brz"
+     ],
+     "rotation": [
+      "query.mod.ha_w*(query.mod.ha_brr-this)",
+      "query.mod.ha_w*(0-this)",
+      "query.mod.ha_w*(0-this)"
+     ]
+    }
+   }
+  },
+  "animation.ha.rider": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "position": [
+      "1*query.mod.ha_rw*(query.mod.ha_sx*math.cos(math.min_angle(query.mod.ha_ry-query.body_y_rotation))+query.mod.ha_sz*math.sin(math.min_angle(query.mod.ha_ry-query.body_y_rotation)))",
+      "query.mod.ha_rw*query.mod.ha_sy",
+      "query.mod.ha_rw*(query.mod.ha_sz*math.cos(math.min_angle(query.mod.ha_ry-query.body_y_rotation))-query.mod.ha_sx*math.sin(math.min_angle(query.mod.ha_ry-query.body_y_rotation)))"
+     ],
+     "rotation": [
+      "query.mod.ha_rw*(0-this)",
+      "query.mod.ha_rw*(math.min_angle(query.mod.ha_ry-query.body_y_rotation)-this)",
+      "query.mod.ha_rw*(0-this)"
+     ]
+    },
+    "waist": {
+     "position": [
+      "query.mod.ha_rw*query.mod.ha_wa",
+      "query.mod.ha_rw*query.mod.ha_wb",
+      "query.mod.ha_rw*query.mod.ha_wc"
+     ],
+     "rotation": [
+      "query.mod.ha_rw*(query.mod.ha_wx-this)",
+      "query.mod.ha_rw*(0-this)",
+      "query.mod.ha_rw*(query.mod.ha_wz-this)"
+     ]
+    },
+    "body": {
+     "rotation": [
+      "query.mod.ha_rw*(query.mod.ha_tx-this)",
+      "query.mod.ha_rw*(query.mod.ha_ty+query.mod.ha_strike*variable.attack_body_rot_y*1.146-this)",
+      "query.mod.ha_rw*(0-this)"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "query.mod.ha_rw*(query.mod.ha_hx-this)",
+      "query.mod.ha_rw*(query.mod.ha_hy-this)",
+      "query.mod.ha_rw*(query.mod.ha_hz-this)"
+     ]
+    },
+    "rightLeg": {
+     "position": [
+      "query.mod.ha_rw*query.mod.ha_rlx",
+      "query.mod.ha_rw*query.mod.ha_rly",
+      "query.mod.ha_rw*query.mod.ha_rlz"
+     ],
+     "rotation": [
+      "query.mod.ha_rw*(query.mod.ha_rla-this)",
+      "query.mod.ha_rw*(query.mod.ha_rlb-this)",
+      "query.mod.ha_rw*(query.mod.ha_rlc-this)"
+     ]
+    },
+    "leftLeg": {
+     "position": [
+      "query.mod.ha_rw*query.mod.ha_llx",
+      "query.mod.ha_rw*query.mod.ha_lly",
+      "query.mod.ha_rw*query.mod.ha_llz"
+     ],
+     "rotation": [
+      "query.mod.ha_rw*(query.mod.ha_lla-this)",
+      "query.mod.ha_rw*(query.mod.ha_llb-this)",
+      "query.mod.ha_rw*(query.mod.ha_llc-this)"
+     ]
+    },
+    "rightArm": {
+     "rotation": [
+      "query.mod.ha_rw*query.mod.ha_raw*(query.mod.ha_rax-query.mod.ha_strike*math.sin((1-math.pow(1-variable.attack_time,4))*180)*68.75-query.mod.ha_strike*math.sin(variable.attack_time*180)*(40.1-query.mod.ha_pitch)*0.75-this)",
+      "query.mod.ha_rw*query.mod.ha_raw*(query.mod.ha_ray+query.mod.ha_strike*variable.attack_body_rot_y*2.29-this)",
+      "query.mod.ha_rw*query.mod.ha_raw*(query.mod.ha_raz-query.mod.ha_strike*math.sin(variable.attack_time*180)*22.9-this)"
+     ]
+    },
+    "leftArm": {
+     "rotation": [
+      "query.mod.ha_rw*query.mod.ha_law*(query.mod.ha_lax-this)",
+      "query.mod.ha_rw*query.mod.ha_law*(query.mod.ha_lay-this)",
+      "query.mod.ha_rw*query.mod.ha_law*(query.mod.ha_laz-this)"
+     ]
+    }
+   }
+  },
+  "animation.ha.hand": {
+   "loop": true,
+   "bones": {
+    "rightArm": {
+     "position": [
+      0.0,
+      "query.mod.ha_fy",
+      0.0
+     ],
+     "rotation": [
+      "query.mod.ha_fr",
+      0.0,
+      0.0
+     ]
+    },
+    "leftArm": {
+     "position": [
+      0.0,
+      "query.mod.ha_fy",
+      0.0
+     ],
+     "rotation": [
+      "query.mod.ha_fr",
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}
